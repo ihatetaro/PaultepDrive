@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Paultep.Work Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="./" id="brand" aria-label="Paultep.Work Archive">Paultep<span class="brand__dot">.</span>Work <span class="archive" aria-hidden="true"><span class="archive__paper"></span><span class="archive__paper"></span><span class="archive__folder"><i style="--i:0">A</i><i style="--i:1">R</i><i style="--i:2">C</i><i style="--i:3">H</i><i style="--i:4">I</i><i style="--i:5">V</i><i style="--i:6">E</i></span></span></a>
+        <button type="button" id="loginBtn" class="btn btn--accent" hidden>Login</button>
+        <div id="present" class="present" hidden>
+          <label class="sr-only" for="presentMonth">เดือนที่ต้องการพรีเซนต์</label>
+          <select id="presentMonth" class="select" disabled></select>
+          <button type="button" id="presentBtn" class="btn btn--accent" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            <span>Present <span class="hide-sm">Monthly Report</span></span>
+          </button>
+          <button type="button" id="logoutBtn" class="linkbtn">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Video <em>Library</em></h1>
+        <p class="hero__sub">ค้นหาวิดีโอที่ต้องการใช้ แล้วกดดาวน์โหลดจาก Box ได้ทันที</p>
+      </section>
+
+      <p id="notice" class="notice" role="status" hidden></p>
+
+      <section class="toolbar" aria-label="ค้นหาและกรองผลงาน">
+        <div class="toolbar__row">
+          <div class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <label class="sr-only" for="search">ค้นหาผลงาน</label>
+            <input id="search" type="search" placeholder="ค้นหาชื่องาน โฟลเดอร์ คนสั่งงาน หรือโน้ต…  ( / )" autocomplete="off" />
+          </div>
+          <label class="sr-only" for="monthFilter">เดือน</label>
+          <select id="monthFilter" class="select select--lg"></select>
+        </div>
+        <div class="scroller"><div id="categoryFilters" class="pills" role="group" aria-label="หมวดหมู่"></div></div>
+      </section>
+
+      <div class="resultbar">
+        <div class="resultbar__info">
+          <p id="resultCount" class="label" aria-live="polite">กำลังโหลด…</p>
+          <button type="button" id="resetBtn" class="linkbtn" hidden>ล้างตัวกรอง</button>
+        </div>
+        <div class="resultbar__tools">
+          <label class="sr-only" for="sortSelect">เรียงตาม</label>
+          <select id="sortSelect" class="select">
+            <option value="name">เรียงตามชื่อ</option>
+            <option value="date">เรียงตามเดือน</option>
+          </select>
+          <button type="button" id="dirBtn" class="iconbtn" aria-label="สลับลำดับการเรียง">↑</button>
+          <div class="views" role="group" aria-label="มุมมอง">
+            <button type="button" data-view="list" aria-pressed="false" aria-label="มุมมองรายการ" title="List">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+            <button type="button" data-view="folders" aria-pressed="true" aria-label="มุมมองโฟลเดอร์" title="Folders">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="works"></div>
+
+      <div id="empty" class="empty" hidden>
+        <p>ไม่พบผลงานที่ตรงกับตัวกรอง</p>
+        <button type="button" class="btn" data-action="reset">ล้างตัวกรองทั้งหมด</button>
+      </div>
+    </main>
+
+    <footer class="container footer">
+      <span class="label">Paultep.Work Archive</span>
+      <span class="label">Internal use</span>
+    </footer>
+  </div>
+
+  <div id="menu" class="menu" hidden></div>
+
+  <!-- Video modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" data-action="close-modal"></div>
+    <div class="modal__panel">
+      <!-- ปุ่มปิดอยู่ในแถบบน แยกจากกรอบวิดีโอ -->
+      <div class="modal__top">
+        <span id="modalMonth" class="label"></span>
+        <button type="button" id="modalClose" class="iconbtn" data-action="close-modal" aria-label="ปิด">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div id="modalMedia" class="media"></div>
+      <div id="modalInfo" class="modal__info"></div>
+    </div>
+  </div>
+
+  <!-- Login -->
+  <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+    <div id="loginBackdrop" class="modal__backdrop"></div>
+    <div class="modal__panel login">
+      <div class="modal__top">
+        <h2 id="loginTitle" class="label">Login</h2>
+        <button type="button" id="loginClose" class="iconbtn" aria-label="ปิด">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <form id="loginForm" class="login__form">
+        <label class="sr-only" for="loginPassword">รหัสผ่าน</label>
+        <input type="password" id="loginPassword" class="login__input" placeholder="รหัสผ่าน" autocomplete="current-password" required />
+        <button type="submit" class="btn btn--accent">เข้าสู่ระบบ</button>
+        <p id="loginError" class="login__error" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Presentation mode -->
+  <div id="presenter" class="pres" role="dialog" aria-modal="true" aria-label="Monthly Report" tabindex="-1" hidden>
+    <div class="pres__top">
+      <span id="presTitle" class="label"></span>
+      <div class="pres__actions">
+        <button type="button" id="fsBtn" class="btn btn--sm" aria-pressed="false">Fullscreen</button>
+        <button type="button" id="presClose" class="iconbtn" aria-label="ปิดโหมดพรีเซนต์ (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="pres__area">
+      <div id="slide" class="slide"></div>
+      <input type="file" id="fileInput" accept="video/*" multiple hidden />
+    </div>
+
+    <div class="pres__edit">
+      <input type="text" id="editTitle" class="edit__title" placeholder="ชื่องาน" aria-label="ชื่องาน" autocomplete="off" data-slide-only />
+      <textarea id="editDesc" class="edit__desc" rows="2" maxlength="300" placeholder="คำอธิบายงาน (ไม่บังคับ)" aria-label="คำอธิบายงาน" data-slide-only></textarea>
+      <fieldset id="editRoles" class="edit__group" data-slide-only>
+        <legend class="sr-only">สิ่งที่ทำในงานนี้ (เลือกได้หลายข้อ)</legend>
+        <label class="check"><input type="checkbox" value="Shooting" /><span>Shooting</span></label>
+        <label class="check"><input type="checkbox" value="Editing" /><span>Editing</span></label>
+        <label class="check"><input type="checkbox" value="Colorist" /><span>Colorist</span></label>
+        <label class="check"><input type="checkbox" value="Motion Graphic" /><span>Motion Graphic</span></label>
+      </fieldset>
+      <div class="edit__break" data-slide-only></div>
+      <fieldset id="editOrient" class="edit__group" data-slide-only>
+        <legend class="sr-only">แนวของวิดีโอ</legend>
+        <label class="check"><input type="radio" name="orient" value="horizontal" /><span>แนวนอน</span></label>
+        <label class="check"><input type="radio" name="orient" value="vertical" /><span>แนวตั้ง</span></label>
+      </fieldset>
+      <button type="button" id="shuffleBtn" class="btn btn--sm" data-slide-only>↻ สุ่ม Layout</button>
+      <p id="editHint" class="hint"></p>
+      <span id="saveState" class="hint savestate" role="status"></span>
+      <fieldset class="edit__group">
+        <legend class="sr-only">การเล่นวิดีโอทุกสไลด์</legend>
+        <label class="check"><input type="checkbox" id="optAutoplay" /><span>Auto play</span></label>
+        <label class="check"><input type="checkbox" id="optMute" /><span>Mute</span></label>
+      </fieldset>
+      <div class="edit__buttons">
+        <button type="button" id="addBtn" class="btn btn--sm btn--accent">+ เพิ่มวิดีโอจากเครื่อง</button>
+        <button type="button" id="changeBtn" class="btn btn--sm" data-slide-only>เปลี่ยนไฟล์</button>
+        <button type="button" id="moveBackBtn" class="btn btn--sm" aria-label="ย้ายสไลด์ไปก่อนหน้า" title="ย้ายไปก่อนหน้า" data-slide-only>⇤</button>
+        <button type="button" id="moveNextBtn" class="btn btn--sm" aria-label="ย้ายสไลด์ไปถัดไป" title="ย้ายไปถัดไป" data-slide-only>⇥</button>
+        <button type="button" id="removeBtn" class="btn btn--sm" data-slide-only>ลบสไลด์</button>
+      </div>
+    </div>
+
+    <div class="pres__bottom">
+      <div class="pres__progress"><span id="progress"></span></div>
+      <div class="pres__nav">
+        <button type="button" id="prevBtn" class="iconbtn" aria-label="สไลด์ก่อนหน้า">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+        </button>
+        <span id="counter" class="counter" aria-live="polite">01 / 01</span>
+        <button type="button" id="nextBtn" class="iconbtn" aria-label="สไลด์ถัดไป">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
