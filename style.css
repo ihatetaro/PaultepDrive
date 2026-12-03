@@ -97,7 +97,11 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   0%, 22%, 100% { translate: 0 0; rotate: 0deg; }
   7%, 15% { translate: 0 -9px; rotate: -4deg; }
 }
-.present { display: flex; gap: 8px; min-width: 0; }
+.present { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.present__sep { flex: none; width: 1px; height: 24px; margin-inline: 8px; background: var(--border-strong); }
+.logout { flex: none; padding: 0 16px; margin-right: -17px;border-color: transparent; color: var(--text-muted); }
+.logout svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.logout:hover { color: var(--text); }
 
 /* ---------- Hero / toolbar ---------- */
 .hero { padding: clamp(40px, 7vw, 88px) 0 32px; }
@@ -586,6 +590,9 @@ li.row:hover { background: var(--surface); }
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
   .hide-sm { display: none; }
+  .present { gap: 8px; }
+  .present__sep { margin-inline: 2px; }
+  .logout { width: 40px; padding: 0; margin-right: 0; }
   .select--lg { flex: 1 1 100%; }
   .row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
   .row--head .col-count, .row--head .col-req, .row--head .th[data-sort="date"] { display: none; }
