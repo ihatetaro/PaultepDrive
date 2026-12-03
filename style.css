@@ -308,9 +308,8 @@ li.row:hover { background: var(--surface); }
 
 /* Cover slide */
 .sum { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.sum__name { font-size: calc(var(--u) * 17); font-weight: 700; line-height: 1; letter-spacing: -0.04em; text-transform: uppercase; margin: calc(var(--u) * 2) 0 calc(var(--u) * 1.5); }
-.sum__name span { display: inline-block; animation: rise 0.7s var(--pop) both; animation-delay: calc(0.1s + var(--i) * 0.06s); }
-.sum__month { animation: fade-up 0.6s ease 0.65s both; }
+.sum__name { font-size: calc(var(--u) * 15); font-weight: 600; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; margin: calc(var(--u) * 2) 0 calc(var(--u) * 2.2); }
+.sum__name span { display: inline-block; }
 .sum__month { font: 400 calc(var(--u) * 5) / 1.2 var(--font-serif); }
 .sum__month em { color: var(--accent); }
 
@@ -478,29 +477,34 @@ li.row:hover { background: var(--surface); }
 @keyframes pulse { 50% { scale: 0.65; rotate: 180deg; } }
 
 /* =========================================================
-   บรรยากาศกองถ่าย: leader นับถอยหลัง, ช่องมองภาพ, timecode, timeline
+   บรรยากาศกองถ่าย: หน้าปกแบบภาพยนตร์, ช่องมองภาพ, timecode, timeline
    ทุกชั้นซ่อนเป็นค่าเริ่มต้น ถ้าปิด animation จะไม่มีอะไรค้างบังจอ
    ========================================================= */
-.slide__inner.sum { --in: 1.5s; position: relative; isolation: isolate; overflow: hidden; animation: none; }
-.sum .kicker { animation: tracking 1s var(--out) var(--in) both; }
-.sum .sum__name span { animation: slam 0.65s var(--out) both; animation-delay: calc(var(--in) + 0.1s + var(--i) * 0.07s); }
-.sum .sum__month { animation: rack 1s var(--out) calc(var(--in) + 0.65s) both; }
-/* film leader 3 2 1 */
-.leader { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: var(--bg); visibility: hidden; opacity: 0; pointer-events: none; animation: leader 1.5s linear both; }
-.leader::before { content: ""; position: absolute; width: calc(var(--u) * 30); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--accent); outline: 1px solid rgba(201, 178, 138, 0.4); outline-offset: calc(var(--u) * 1.4); background: conic-gradient(rgba(201, 178, 138, 0.28) var(--sweep), transparent 0); animation: sweep 0.45s linear 3; }
-.leader::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--accent), var(--accent)) center / 100% 1px no-repeat, linear-gradient(var(--accent), var(--accent)) center / 1px 100% no-repeat; opacity: 0.35; }
-.leader span { grid-area: 1 / 1; z-index: 1; font: 700 calc(var(--u) * 17) / 1 var(--font-mono); opacity: 0; animation: count 0.45s steps(1) calc(var(--n) * 0.45s) forwards; }
-/* แฟลร์เลนส์ anamorphic */
-.flare { position: absolute; z-index: -1; left: -10%; right: -10%; top: 54%; height: 2px; background: linear-gradient(90deg, transparent, rgba(110, 170, 255, 0.9) 35%, #fff 50%, rgba(110, 170, 255, 0.9) 65%, transparent); box-shadow: 0 0 calc(var(--u) * 3) calc(var(--u) * 0.5) rgba(80, 140, 255, 0.35); opacity: 0; animation: flare 2.4s var(--out) var(--in) both; }
-/* มุมเฟรมและแถบสี */
-.marks { position: absolute; inset: calc(var(--u) * 2.5); --len: calc(var(--u) * 3.5); animation: lock 0.8s var(--out) var(--in) both; }
+.slide__inner.sum { --ease: cubic-bezier(0.22, 0.7, 0.2, 1); position: relative; isolation: isolate; overflow: hidden; animation: none; }
+.sum .kicker { letter-spacing: 0.55em; padding-left: 0.55em; animation: soft-track 2.2s var(--ease) 0.6s both; }
+/* ชื่อ: ค่อย ๆ เข้าโฟกัสทีละตัว แล้วมีแสงสีแชมเปญไล่ผ่านหนึ่งรอบ */
+.sum .sum__name { animation: dolly 6s var(--ease) both; }
+.sum .sum__name span { animation: focus-in 1.5s var(--ease) calc(0.8s + var(--i) * 0.09s) both, glint 1.3s ease-in-out calc(2.7s + var(--i) * 0.11s); }
+.sum__rule { flex: none; width: calc(var(--u) * 18); height: 1px; margin-bottom: calc(var(--u) * 1.8); background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: draw 1.6s var(--ease) 1.9s both; }
+.sum .sum__month { animation: soft-up 1.4s var(--ease) 2.2s both; }
+/* แถบดำจอภาพยนตร์ เปิดออกจากจอมืด */
+.cine { position: absolute; left: 0; right: 0; z-index: 2; height: 8%; background: #000; pointer-events: none; animation: cine-open 1.9s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.cine--top { top: 0; }
+.cine--bottom { bottom: 0; }
+/* แสงนวลหลังชื่อ หายใจช้า ๆ */
+.glow { position: absolute; z-index: -1; left: 50%; top: 50%; width: 80%; height: 70%; translate: -50% -50%; background: radial-gradient(closest-side, rgba(201, 178, 138, 0.14), transparent); animation: soft-in 3s ease 0.5s both, breathe 7s ease-in-out 3.5s infinite alternate; }
+/* ข้อมูลกล้องมุมเฟรม */
+.sum__hud { position: absolute; left: calc(var(--u) * 6); right: calc(var(--u) * 6); top: calc(8% + var(--u) * 3.2); display: flex; justify-content: space-between; font: 500 calc(var(--u) * 0.9) / 1.4 var(--font-mono); letter-spacing: 0.22em; color: var(--text-dim); animation: soft-in 1.6s ease 2s both; }
+.sum__rec { display: inline-flex; align-items: center; gap: 0.8em; }
+.sum__rec::before { content: ""; width: 0.65em; height: 0.65em; border-radius: 50%; background: #E0574A; animation: breathe 1.4s ease-in-out infinite alternate; }
+/* มุมเฟรม */
+.marks { position: absolute; inset: calc(8% + var(--u) * 2) calc(var(--u) * 3.5); --len: calc(var(--u) * 2.6); opacity: 0.55; animation: frame-in 2s var(--ease) 1.2s both; }
 .marks, .vf__corners { pointer-events: none; background:
   linear-gradient(var(--accent) 0 0) 0 0 / var(--len) 2px, linear-gradient(var(--accent) 0 0) 0 0 / 2px var(--len),
   linear-gradient(var(--accent) 0 0) 100% 0 / var(--len) 2px, linear-gradient(var(--accent) 0 0) 100% 0 / 2px var(--len),
   linear-gradient(var(--accent) 0 0) 0 100% / var(--len) 2px, linear-gradient(var(--accent) 0 0) 0 100% / 2px var(--len),
   linear-gradient(var(--accent) 0 0) 100% 100% / var(--len) 2px, linear-gradient(var(--accent) 0 0) 100% 100% / 2px var(--len);
   background-repeat: no-repeat; }
-.bars { position: absolute; left: 50%; bottom: calc(var(--u) * 5); width: calc(var(--u) * 28); height: calc(var(--u) * 0.7); translate: -50% 0; background: linear-gradient(90deg, #c0c0c0 0 14.28%, #c0c000 0 28.56%, #00c0c0 0 42.84%, #00c000 0 57.12%, #c000c0 0 71.4%, #c00000 0 85.68%, #0000c0 0); animation: wipe 0.9s var(--out) calc(var(--in) + 0.9s) both; }
 
 /* เกรนฟิล์มบนพื้นหลัง (อยู่หลังวิดีโอ ไม่ลดคุณภาพภาพ) */
 .proj::after, .sum::after { content: ""; position: absolute; inset: -50%; z-index: -1; pointer-events: none; opacity: 0.06; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 0.6s steps(1) infinite; }
@@ -569,14 +573,18 @@ li.row:hover { background: var(--surface); }
 .timeline { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--u) * 0.45); background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 0 calc(var(--u) * 2)); }
 .timeline > i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; scale: 0 1; }
 
-@keyframes leader { 0%, 90% { visibility: visible; opacity: 1; background: var(--bg); } 91%, 93% { visibility: visible; opacity: 1; background: #fff; } 100% { visibility: hidden; opacity: 0; background: #fff; } }
-@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-@keyframes sweep { from { --sweep: 0deg; } to { --sweep: 360deg; } }
-@keyframes count { 0% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes slam { 0% { opacity: 0; scale: 2.4; filter: blur(14px); } 60% { opacity: 1; scale: 0.94; filter: blur(0); } 100% { scale: 1; } }
 @keyframes rack { from { opacity: 0; filter: blur(18px); scale: 1.05; } 55% { opacity: 1; filter: blur(5px); scale: 0.99; } 75% { filter: blur(8px); } to { filter: blur(0); scale: 1; } }
 @keyframes tracking { from { opacity: 0; letter-spacing: 0.6em; filter: blur(4px); } }
-@keyframes flare { 0% { opacity: 0; scale: 0.1 1; } 25% { opacity: 1; scale: 1 1; } 100% { opacity: 0; scale: 1.2 0.4; translate: 8% 0; } }
+@keyframes cine-open { 0%, 8% { height: 50.5%; } 100% { height: 8%; } }
+@keyframes focus-in { from { opacity: 0; filter: blur(14px); translate: 0 0.08em; } }
+@keyframes glint { 50% { color: var(--accent); text-shadow: 0 0 0.25em rgba(201, 178, 138, 0.45); } }
+@keyframes dolly { from { scale: 1.06; } }
+@keyframes soft-track { from { opacity: 0; letter-spacing: 0.95em; } }
+@keyframes soft-up { from { opacity: 0; translate: 0 0.35em; filter: blur(6px); } }
+@keyframes soft-in { from { opacity: 0; } }
+@keyframes draw { from { opacity: 0; scale: 0 1; } }
+@keyframes frame-in { from { opacity: 0; scale: 1.035; } }
+@keyframes breathe { to { opacity: 0.45; } }
 @keyframes lock { 0% { opacity: 0; scale: 1.18; } 60% { opacity: 1; scale: 0.99; } 72% { opacity: 0.3; } 100% { opacity: 1; scale: 1; } }
 @keyframes hud { 0%, 78% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes autofocus { 0% { scale: 1.9; opacity: 0; } 35% { scale: 0.85; opacity: 1; border-color: #fff; } 50% { scale: 1.08; } 65%, 80% { scale: 1; border-color: #7CFF8A; opacity: 1; } 90% { opacity: 0.2; } 100% { opacity: 1; } }
@@ -614,6 +622,7 @@ li.row:hover { background: var(--surface); }
   .sum { --u: 1.15cqw; height: 100%; }
   .sum__name { font-size: 19cqw; }
   .sum .kicker { font-size: 3cqw; }
+  .sum__hud { font-size: 2.4cqw; }
   .sum__month { font-size: 9cqw; }
   .slide .proj { flex-direction: column; justify-content: center; align-items: center; gap: 5cqw; padding: 6cqw; }
   .slide .proj__media { align-self: center; }

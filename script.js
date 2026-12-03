@@ -842,12 +842,14 @@ function coverSlideHTML() {
   const letters = [..."Paultep"].map((c, i) => `<span style="--i:${i}">${c}</span>`).join("");
   return `
     <div class="slide__inner sum">
-      <div class="leader" aria-hidden="true"><span style="--n:0">3</span><span style="--n:1">2</span><span style="--n:2">1</span></div>
-      <i class="flare" aria-hidden="true"></i>
+      <i class="glow" aria-hidden="true"></i>
       <i class="marks" aria-hidden="true"></i>
-      <i class="bars" aria-hidden="true"></i>
+      <div class="sum__hud" aria-hidden="true"><span class="sum__rec">REC</span></div>
+      <i class="cine cine--top" aria-hidden="true"></i>
+      <i class="cine cine--bottom" aria-hidden="true"></i>
       <p class="kicker">Monthly Report</p>
       <h2 class="sum__name" aria-label="Paultep">${letters}</h2>
+      <i class="sum__rule" aria-hidden="true"></i>
       <p class="sum__month">${MONTH_EN.format(date)} <em>${date.getFullYear()}</em></p>
     </div>`;
 }
