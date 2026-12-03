@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBD9B4"/>
+      <stop offset="1" stop-color="#B39766"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0B0B0D"/>
+  <!-- แฟ้มด้านหลังและกระดาษ -->
+  <path d="M7 17a4 4 0 0 1 4-4h14.5l6 6H53a4 4 0 0 1 4 4v8H7z" fill="#7D6A47"/>
+  <rect x="12" y="21" width="40" height="12" rx="2" fill="#F4F1EA"/>
+  <!-- แฟ้มด้านหน้า -->
+  <rect x="7" y="26" width="50" height="27" rx="4.5" fill="url(#gold)"/>
+  <!-- ปุ่มเล่น -->
+  <path d="M26 31.5v16l14.5-8z" fill="#0B0B0D" stroke="#0B0B0D" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- ไฟ REC -->
+  <circle cx="49" cy="13" r="4.5" fill="#F0553F"/>
+</svg>
